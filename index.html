@@ -4,21 +4,57 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portofolio Saya</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Muh. Marsuq Saputra</h1>
-    <p>Lulusan Teknik Informatika | Calon Web Developer</p>
+  <nav>
+    <a href="#tentang">Tentang</a>
+    <a href="#proyek">Proyek</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+
+  <header class="bagian hero">
+    <div class="foto">
+      <span>MS</span>
+      <img src="foto.jpg" alt="Foto Muh. Marsuq Saputra" onerror="this.remove()">
+    </div>
+    <div>
+      <h1>Portofolio <small>2026</small></h1>
+      <p class="nama">Muh. Marsuq Saputra</p>
+      <p>Calon Web Developer</p>
+    </div>
   </header>
 
-  <main>
+  <section class="bagian" id="tentang">
     <h2>Tentang Saya</h2>
     <p>Saya lulusan Teknik Informatika yang sedang belajar web development.</p>
-    <button id="tombol-tema">Mode Gelap</button>
 
-    <h2>Proyek</h2>
-    <div class="daftar-proyek">
+    <h3>Keahlian</h3>
+    <ul class="keahlian">
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+      <li>PHP</li>
+      <li>MySQL</li>
+      <li>Microsoft Office</li>
+    </ul>
+
+    <div class="grid">
+      <div>
+        <h3>Pendidikan</h3>
+        <p>S.Kom. Teknik Informatika<br>UIN Alauddin Makassar (2019–2026)</p>
+      </div>
+      <div>
+        <h3>Pengalaman</h3>
+        <p>Pengelola administrasi &amp; pendataan<br>Crew store / barista</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian" id="proyek">
+    <h2>Proyek Saya</h2>
+    <div class="grid">
       <article>
         <h3>Penerjemah Bahasa Isyarat SIBI</h3>
         <p>Website proyek skripsi.</p>
@@ -27,13 +63,19 @@
         <h3>Website Penjualan Telur</h3>
         <p>Dibuat dengan HTML, CSS, PHP, dan MySQL.</p>
       </article>
+      <article>
+        <h3>Kalkulator Sederhana</h3>
+        <p>Latihan JavaScript.</p>
+        <a class="tombol" href="kalkulator.html">Coba kalkulator</a>
+      </article>
     </div>
-  </main>
+  </section>
 
-  <footer>
-    <h2>Kontak</h2>
-    <p><a href="mailto:muhmaruqsaputra20@gmail.com">Kirim email</a></p>
+  <footer class="bagian" id="kontak">
+    <h2>Terima Kasih</h2>
+    <p>Mari terhubung.</p>
+    <a class="tombol" href="mailto:muhmarsuqsaputra20@gmail.com">Kirim email</a>
+    <a class="tombol" href="https://github.com/muhmarsuqsaputra20">GitHub</a>
   </footer>
-  <script src="script.js"></script>
 </body>
 </html>
