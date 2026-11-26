@@ -1,0 +1,42 @@
+body {
+  font-family: Arial, sans-serif;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+header {
+  text-align: center;
+}
+
+article {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 0 16px;
+  margin-bottom: 16px;
+}
+body {
+  background-color: #f4f6f8;
+}
+
+header {
+  background-color: #1e3a5f;
+  color: white;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+article {
+  background-color: white;
+}
+.daftar-proyek {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.daftar-proyek article {
+  flex: 1 1 250px;
+  margin-bottom: 0;
+}
