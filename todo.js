@@ -1,27 +1,17 @@
 const input = document.getElementById("input-tugas");
 const tombol = document.getElementById("tombol-simpan");
 const daftar = document.getElementById("daftar");
+const KUNCI = "daftar-tugas";
 
-// Format baru tiap tugas: { teks: "Belajar JS", selesai: false }
-// Jika ada data lama berupa string, kita ubah otomatis agar tetap aman
-const dataMentah = JSON.parse(localStorage.getItem("daftarTugas")) || [];
-const tugas = dataMentah.map((item) =>
-  typeof item === "string" ? { teks: item, selesai: false } : item
-);
+let tugas = JSON.parse(localStorage.getItem(KUNCI)) || [];
 
-function simpanData() {
-  localStorage.setItem("daftarTugas", JSON.stringify(tugas));
-}
+// ubah data lama (teks biasa) ke format baru
+tugas = tugas.map(function (t) {
+  return typeof t === "string" ? { teks: t, selesai: false } : t;
+});
 
-function tambahTugas() {
-  const nilai = input.value.trim();
-  if (nilai === "") return;
-
-  tugas.push({ teks: nilai, selesai: false });
-  input.value = "";
-  simpanData();
-  tampilkan();
-  input.focus();
+function simpan() {
+  localStorage.setItem(KUNCI, JSON.stringify(tugas));
 }
 
 function tampilkan() {
@@ -29,41 +19,47 @@ function tampilkan() {
 
   for (let i = 0; i < tugas.length; i++) {
     const item = document.createElement("li");
+    if (tugas[i].selesai) item.classList.add("selesai");
+
+    const centang = document.createElement("input");
+    centang.type = "checkbox";
+    centang.checked = tugas[i].selesai;
+    centang.addEventListener("change", function () {
+      tugas[i].selesai = centang.checked;
+      simpan();
+      tampilkan();
+    });
 
     const teks = document.createElement("span");
     teks.textContent = tugas[i].teks;
-    teks.style.cursor = "pointer";
-
-    if (tugas[i].selesai) {
-      teks.style.textDecoration = "line-through";
-      teks.style.opacity = "0.6";
-    }
-
-    teks.addEventListener("click", function () {
-      tugas[i].selesai = !tugas[i].selesai;
-      simpanData();
-      tampilkan();
-    });
 
     const hapus = document.createElement("button");
     hapus.textContent = "Hapus";
     hapus.addEventListener("click", function () {
       tugas.splice(i, 1);
-      simpanData();
+      simpan();
       tampilkan();
     });
 
+    item.appendChild(centang);
     item.appendChild(teks);
     item.appendChild(hapus);
     daftar.appendChild(item);
   }
 }
 
-tombol.addEventListener("click", tambahTugas);
+tombol.addEventListener("click", function () {
+  if (input.value.trim() === "") return;
+
+  tugas.push({ teks: input.value.trim(), selesai: false });
+  simpan();
+  input.value = "";
+  tampilkan();
+});
 
 input.addEventListener("keydown", function (e) {
   if (e.key === "Enter") {
-    tambahTugas();
+    tombol.click();
   }
 });
 

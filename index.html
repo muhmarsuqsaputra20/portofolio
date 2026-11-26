@@ -55,24 +55,36 @@
   <section class="bagian" id="proyek">
     <h2>Proyek Saya</h2>
     <div class="grid">
-      <article>
+
+      <article class="sibi">
+        <img id="sibi-utama" src="sibi-home.jpg" alt="Halaman utama website SIBI">
+        <div class="mini">
+          <img src="sibi-home.jpg" alt="Halaman utama website SIBI" class="aktif">
+          <img src="sibi-mulai.jpg" alt="Mode suara ke gambar">
+          <img src="sibi-cara-pakai.jpg" alt="Halaman cara pakai">
+          <img src="sibi-tentang.jpg" alt="Halaman tentang sistem">
+        </div>
         <h3>Penerjemah Bahasa Isyarat SIBI</h3>
-        <p>Website proyek skripsi.</p>
+        <p>Website penerjemah bahasa isyarat SIBI berbasis deep learning (ResNet-50). Mengubah gestur dari kamera menjadi suara, dan suara menjadi gambar isyarat. Proyek skripsi.</p>
       </article>
+
       <article>
         <h3>Website Penjualan Telur</h3>
         <p>Dibuat dengan HTML, CSS, PHP, dan MySQL.</p>
       </article>
+
       <article>
         <h3>Kalkulator Sederhana</h3>
         <p>Latihan JavaScript.</p>
         <a class="tombol" href="kalkulator.html">Coba kalkulator</a>
       </article>
+
       <article>
-  <h3>To-do List</h3>
-  <p>Latihan array dan perulangan.</p>
-  <a class="tombol" href="todo.html">Coba To-do List</a>
-</article>
+        <h3>To-do List</h3>
+        <p>Latihan array, perulangan, dan localStorage.</p>
+        <a class="tombol" href="todo.html">Coba To-do List</a>
+      </article>
+
     </div>
   </section>
 
@@ -82,5 +94,19 @@
     <a class="tombol" href="mailto:muhmarsuqsaputra20@gmail.com">Kirim email</a>
     <a class="tombol" href="https://github.com/muhmarsuqsaputra20">GitHub</a>
   </footer>
+
+  <script>
+    const utama = document.getElementById("sibi-utama");
+    const mini = document.querySelectorAll(".mini img");
+
+    mini.forEach(function (gambar) {
+      gambar.addEventListener("click", function () {
+        utama.src = gambar.src;
+        utama.alt = gambar.alt;
+        mini.forEach(function (g) { g.classList.remove("aktif"); });
+        gambar.classList.add("aktif");
+      });
+    });
+  </script>
 </body>
 </html>
