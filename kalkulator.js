@@ -1,17 +1,23 @@
 const input1 = document.getElementById("angka1");
 const input2 = document.getElementById("angka2");
+const operator = document.getElementById("operator");
 const hasil = document.getElementById("hasil");
 
-function hitung(operator) {
+document.getElementById("tombol-hitung").addEventListener("click", function () {
+  if (input1.value === "" || input2.value === "") {
+    hasil.textContent = "Isi kedua angka dulu";
+    return;
+  }
+
   const a = Number(input1.value);
   const b = Number(input2.value);
   let nilai;
 
-  if (operator === "+") {
+  if (operator.value === "+") {
     nilai = a + b;
-  } else if (operator === "-") {
+  } else if (operator.value === "-") {
     nilai = a - b;
-  } else if (operator === "*") {
+  } else if (operator.value === "*") {
     nilai = a * b;
   } else if (b === 0) {
     nilai = "tidak bisa dibagi 0";
@@ -20,9 +26,4 @@ function hitung(operator) {
   }
 
   hasil.textContent = "Hasil: " + nilai;
-}
-
-document.getElementById("tombol-tambah").addEventListener("click", () => hitung("+"));
-document.getElementById("tombol-kurang").addEventListener("click", () => hitung("-"));
-document.getElementById("tombol-kali").addEventListener("click", () => hitung("*"));
-document.getElementById("tombol-bagi").addEventListener("click", () => hitung("/"));
+});

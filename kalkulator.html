@@ -7,15 +7,22 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <a href="index.html">← Kembali</a>
+  <a class="tombol" href="index.html">← Kembali</a>
   <h1>Kalkulator Sederhana</h1>
 
-  <input type="number" id="angka1" placeholder="Angka pertama">
-  <input type="number" id="angka2" placeholder="Angka kedua">
-  <button id="tombol-tambah">Tambah</button>
-  <button id="tombol-kurang">Kurang</button>
-  <button id="tombol-bagi">bagi</button>
-  <button id="tombol-kali">Kali</button>
+  <div class="kartu">
+    <input type="number" id="angka1" placeholder="Angka pertama">
+
+    <select id="operator">
+      <option value="+">Tambah (+)</option>
+      <option value="-">Kurang (−)</option>
+      <option value="*">Kali (×)</option>
+      <option value="/">Bagi (÷)</option>
+    </select>
+
+    <input type="number" id="angka2" placeholder="Angka kedua">
+    <button id="tombol-hitung">Hitung</button>
+  </div>
 
   <h2 id="hasil">Hasil: -</h2>
 
