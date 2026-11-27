@@ -6,6 +6,40 @@
   <title>Portofolio Saya</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap">
   <link rel="stylesheet" href="style.css">
+  <style>
+    body { max-width: 1000px; }
+    article { display: flex; flex-direction: column; align-items: flex-start; }
+    article .tombol { margin: auto 0 0; }
+    article.unggulan {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 28px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .unggulan h3 { font-size: 24px; }
+    .unggulan ul { padding-left: 18px; }
+    .unggulan li { margin-bottom: 4px; }
+    .unggulan .tombol { margin-top: 16px; }
+    .unggulan .media { min-width: 0; }
+    .media > img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .unggulan .mini { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+    .unggulan .mini img {
+      width: 100%; height: 56px; object-fit: cover; object-position: top;
+      border: 2px solid transparent; border-radius: 6px; cursor: pointer; opacity: 0.6;
+    }
+    .unggulan .mini img.aktif { border-color: #8fd0ff; opacity: 1; }
+    .media.ponsel { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+    .media.ponsel > img { height: 320px; object-fit: cover; object-position: top; }
+    .label { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .label span { padding: 3px 12px; font-size: 13px; border: 1px solid #2b6a9e; border-radius: 20px; background: #0d2c4d; }
+    .judul-kecil { margin-top: 36px; font-size: 22px; }
+    @media (max-width: 700px) {
+      article.unggulan { grid-template-columns: 1fr; padding: 16px; }
+      .media.ponsel > img { height: 260px; }
+    }
+  </style>
 </head>
 <body>
   <nav>
@@ -53,10 +87,10 @@
   </section>
 
   <section class="bagian" id="proyek">
-    <h2>Proyek Saya</h2>
-    <div class="grid">
+    <h2>Proyek Unggulan</h2>
 
-      <article class="sibi">
+    <article class="unggulan">
+      <div class="media">
         <img id="sibi-utama" src="sibi-home.jpg" alt="Halaman utama website SIBI">
         <div class="mini">
           <img src="sibi-home.jpg" alt="Halaman utama website SIBI" class="aktif">
@@ -64,70 +98,71 @@
           <img src="sibi-cara-pakai.jpg" alt="Halaman cara pakai">
           <img src="sibi-tentang.jpg" alt="Halaman tentang sistem">
         </div>
-        <article>
-  <h3>Penerjemah Bahasa Isyarat SIBI</h3>
-  <p>Proyek skripsi: aplikasi web yang menerjemahkan gambar isyarat menjadi suara, dan suara menjadi gambar isyarat.</p>
-  <ul>
-    <li>Deep Learning (CNN, ResNet-50)</li>
-    <li>Dataset citra SIBI dari Kaggle</li>
-    <li>Akurasi model 97%</li>
-    <li>Evaluasi: confusion matrix, precision, recall, F1-score</li>
-    <li>Rata-rata 1,49 detik per abjad (gambar ke suara)</li>
-    <li>Rata-rata 8,38 detik per kata (suara ke gambar)</li>
-  </ul>
-</article>
+      </div>
+      <div>
+        <h3>Penerjemah Bahasa Isyarat SIBI</h3>
+        <p>Proyek skripsi: aplikasi web yang menerjemahkan gambar isyarat menjadi suara, dan suara menjadi gambar isyarat.</p>
+        <ul>
+          <li>Akurasi model 97%</li>
+          <li>Dataset citra SIBI dari Kaggle</li>
+          <li>Evaluasi: confusion matrix, precision, recall, F1-score</li>
+          <li>Rata-rata 1,49 detik per abjad (gambar ke suara)</li>
+          <li>Rata-rata 8,38 detik per kata (suara ke gambar)</li>
+        </ul>
+        <div class="label"><span>Deep Learning</span><span>CNN</span><span>ResNet-50</span></div>
+      </div>
+    </article>
 
+    <article class="unggulan">
+      <div class="media ponsel">
+        <img src="cafe2.jpeg.jpeg" alt="Menu pelanggan aplikasi cafe">
+        <img src="cafe1.jpeg.jpeg" alt="Halaman kasir aplikasi cafe">
+      </div>
+      <div>
+        <h3>Pemesanan Cafe dengan QR</h3>
+        <p>Pelanggan memindai QR di meja untuk memesan, lalu pesanan masuk ke halaman kasir.</p>
+        <ul>
+          <li>Menu dan total harga otomatis untuk 10 meja</li>
+          <li>Halaman kasir dengan status pesanan</li>
+          <li>Kelola menu dan laporan penjualan harian</li>
+          <li>Login kasir dan token CSRF</li>
+        </ul>
+        <div class="label"><span>PHP</span><span>MySQL</span><span>JavaScript</span><span>HTML &amp; CSS</span></div>
+        <a class="tombol" href="https://github.com/muhmarsuqsaputra20/cafe">Lihat kode</a>
+      </div>
+    </article>
+
+    <h3 class="judul-kecil">Proyek Lainnya</h3>
+    <div class="grid">
       <article>
-  <h3>Website Penjualan Telur</h3>
-  <p>Website untuk promosi dan penjualan telur.</p>
-  <p><strong>Teknologi:</strong> HTML, CSS, PHP, MySQL</p>
-</article>
+        <h3>Aplikasi Pendataan</h3>
+        <p>Tambah, ubah, hapus, dan cari data dengan PHP dan MySQL.</p>
+        <a class="tombol" href="https://github.com/muhmarsuqsaputra20/pendataan">Lihat kode</a>
+      </article>
+      <article>
+        <h3>Website Penjualan Telur</h3>
+        <p>Website untuk promosi dan penjualan telur.</p>
+        <div class="label"><span>PHP</span><span>MySQL</span><span>HTML &amp; CSS</span></div>
+      </article>
+    </div>
 
+    <h3 class="judul-kecil">Latihan JavaScript</h3>
+    <div class="grid">
       <article>
         <h3>Kalkulator Sederhana</h3>
         <p>Latihan JavaScript.</p>
         <a class="tombol" href="kalkulator.html">Coba kalkulator</a>
       </article>
-
       <article>
         <h3>To-do List</h3>
         <p>Latihan array, perulangan, dan localStorage.</p>
         <a class="tombol" href="todo.html">Coba To-do List</a>
       </article>
       <article>
-  <h3>Cek Cuaca</h3>
-  <p>Latihan fetch dan API.</p>
-  <a class="tombol" href="cuaca.html">Coba Cek Cuaca</a>
-</article>
-<article>
-  <h3>Aplikasi Pendataan</h3>
-  <p>Tambah, ubah, hapus, dan cari data dengan PHP dan MySQL.</p>
-  <a class="tombol" href="https://github.com/muhmarsuqsaputra20/pendataan">Lihat kode</a>
-</article>
-<section class="bagian" id="proyek">
-  <h2>Proyek Saya</h2>
-  <div class="grid">
-    <<article>
-  <h3>Pemesanan Cafe dengan QR</h3>
-  <p>Pelanggan memindai QR di meja untuk memesan, lalu pesanan masuk ke halaman kasir.</p>
-  <ul>
-    <li>Menu dan total harga otomatis untuk 10 meja</li>
-    <li>Halaman kasir dengan status pesanan</li>
-    <li>Kelola menu dan laporan penjualan harian</li>
-    <li>Login kasir dan token CSRF</li>
-  </ul>
-  <p><strong>Teknologi:</strong> PHP, MySQL, HTML, CSS, JavaScript</p>
-  <a class="tombol" href="https://github.com/muhmarsuqsaputra20/cafe">Lihat kode</a>
-</article>
-    <article> ... SIBI ... </article>
-    <article> ... kartu lainnya ... </article>
-    <article> ... kartu terakhir ... </article>
-
-    <!-- TEMPEL KARTU CAFE DI SINI -->
-
-  </div>
-</section>
-
+        <h3>Cek Cuaca</h3>
+        <p>Latihan fetch dan API.</p>
+        <a class="tombol" href="cuaca.html">Coba Cek Cuaca</a>
+      </article>
     </div>
   </section>
 

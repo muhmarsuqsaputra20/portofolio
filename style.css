@@ -120,3 +120,16 @@ select {
 .mini { display: flex; gap: 8px; margin-bottom: 12px; }
 .mini img { width: 25%; margin: 0; cursor: pointer; opacity: 0.6; border: 2px solid transparent; }
 .mini img:hover, .mini img.aktif { opacity: 1; border-color: #8fd0ff; }
+.galeri-cafe {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.galeri-cafe img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 8px;
+}
